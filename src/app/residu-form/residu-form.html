@@ -1,0 +1,75 @@
+<div class="form-container">
+  <div class="form-header">
+    <a routerLink="/" class="btn-back">&#8592; Tornar a l'inventari</a>
+    <h1>Nou Residu</h1>
+    <p class="subtitle">Registra un nou residu a l'inventari de la planta</p>
+  </div>
+
+  <form class="form-card" (ngSubmit)="enviar()" #f="ngForm">
+    <div class="form-group">
+      <label for="nom">Nom del residu</label>
+      <input
+        id="nom"
+        type="text"
+        [(ngModel)]="nom"
+        name="nom"
+        required
+        placeholder="Ex: Oli industrial, Bateries de liti..."
+        autocomplete="off"
+      />
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="tipus">Tipus</label>
+        <select id="tipus" [(ngModel)]="tipus" name="tipus">
+          @for (opcio of tipusOpcions; track opcio) {
+            <option [value]="opcio">{{ opcio }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="pes">Pes (kg)</label>
+        <input
+          id="pes"
+          type="number"
+          [(ngModel)]="pes"
+          name="pes"
+          required
+          min="0.1"
+          step="0.1"
+          placeholder="0.0"
+        />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="data">Data de recollida</label>
+      <input id="data" type="date" [(ngModel)]="data" name="data" required />
+    </div>
+
+    <div class="tipus-preview">
+      @if (tipus === 'Perillós') {
+        <div class="tipus-info tipus-perillon">
+          <strong>&#9888; Residu Perillós</strong> — Requereix contenidor especial i gestió certificada.
+        </div>
+      } @else if (tipus === 'Reciclable') {
+        <div class="tipus-info tipus-reciclable">
+          <strong>&#9851; Residu Reciclable</strong> — Pot ser processat i reutilitzat.
+        </div>
+      } @else {
+        <div class="tipus-info tipus-especial">
+          <strong>&#9670; Residu Especial</strong> — Requereix gestió diferenciada.
+        </div>
+      }
+    </div>
+
+    <div class="form-actions">
+      <a routerLink="/" class="btn btn-secondary">Cancel·lar</a>
+      <button type="submit" class="btn btn-primary" [disabled]="!formulariValid">
+        Registrar Residu
+      </button>
+    </div>
+  </form>
+</div>

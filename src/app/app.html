@@ -1,0 +1,19 @@
+<header class="navbar">
+  <div class="navbar-brand">
+    <span class="brand-icon">&#9851;</span>
+    <span class="brand-name">EcoTrack</span>
+    <span class="brand-sub">by EcoSolutions</span>
+  </div>
+  <nav class="navbar-nav">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Inventari</a>
+    <a routerLink="/afegir" routerLinkActive="active">Afegir</a>
+  </nav>
+</header>
+
+<main class="main-content">
+  <router-outlet />
+</main>
+
+<footer class="footer">
+  <p>EcoTrack &mdash; Gestió de Residus Industrials &mdash; EcoSolutions &copy; 2024</p>
+</footer>
